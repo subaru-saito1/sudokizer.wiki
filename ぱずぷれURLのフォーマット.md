@@ -5,6 +5,7 @@
 
 - サンプル（空白盤面）
   - `http://pzv.jp/p.html?sudoku/9/9/zzzzg`
+  - `http://pzv.jp/p.html?sudoku/9/9/g4h8h5g6h1g2h8h1i2i1h7h2g5h6g8h9g3h9h4i3i4h7h3g4h2g6h5h1g`
 
 - URL本体
   - ぱずぷれ：`http://pzv.jp/p.html`
