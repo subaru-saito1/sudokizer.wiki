@@ -9,27 +9,34 @@
 
 - Undo, Redoされる操作単位
 - AtomicActionのリストを持つ
+  - diffメソッドにより生成
 - 可逆変換可能
   - 逆操作：AtomicListの中身について逆からRevertを実行
 
 ### アクション一覧
 
-- キーボード入力
-  - カーソル移動　⇒　なし
+- キーボード入力、クリック入力
   - 数字入力
-    - 解答モード：非ヒントマスへの入力、仮定レベル依存
+    - 解答モード：非ヒントマスへの入力　＜仮定レベル依存＞
     - 問題モード：ヒントの入力＋？ヒント
-  - 候補入力（解答モード and 空白マスに対して）
+  - 候補入力（解答モード and 空白マスに対して）＜仮定レベル依存＞
   - 除外候補入力（問題モード and ？マスに対して）
+- 新規作成：ActionStack初期化を伴う
+- 各種盤面変形：変形前後でdiffをとる
+- 解答消去：処理前後でdiffをとる
+- 候補消去：処理前後でdiffをとる
+- 自動候補入力
+- 半自動生成
+- 1ステップ解答
+- 全解答
 
+### メソッド一覧
 
-
-## AtomicAction
-
-原始的な操作。逆演算に相当する操作とペアになる。
-- numcreate(cpos, num, klevel)
-- numdelete(cpos, num, klevel)
-- kouhoon(cpos, num, klevel)
-- kouhooff(cpos, num, klevel)
-- exkouhoon(cpos, num)
-- exkouhooff(cpos, num)
+- ansins(cpos, num, klevel)
+  - 指定の空白マスへの入力　＋　候補情報削除
+- hintins(cpos, num)
+  - 指定の空白マスへの入力　＋　候補情報削除
+- kouhoset(cpos, num, klevel)
+  - 指定の空白マスへの候補フラグ変更
+- exkouhoset(cpos, num)
+  - 指定の空白マスへの候補
